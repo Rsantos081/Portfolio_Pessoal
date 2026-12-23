@@ -106,11 +106,15 @@ main {
   overflow: hidden;
 }
 .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-/* Fotos dos eventos: mostram a imagem inteira, sem cortar */
-.evento .foto { aspect-ratio: auto; min-height: 12rem; }
-.evento .foto img { height: auto; object-fit: contain; transform: scale(1.11); }
+/* Enquadramento: cada foto é ampliada e deslocada para centralizar as pessoas
+   e esconder a margem branca que existe nos arquivos */
+.foto { position: relative; }
+.foto-ideathon, .foto-hackathon, .foto-pitch, .foto-perfil img { position: absolute; max-width: none; }
+.foto .foto-ideathon { width: 159.4%; height: auto; left: -28.3%; top: -46.3%; }
+.foto .foto-hackathon { width: 112%; height: auto; left: -5.95%; top: -2.7%; }
+.foto .foto-pitch { width: 115.94%; height: auto; left: -6.88%; top: -15.9%; }
 
-.foto-perfil img { object-fit: cover; object-position: center 25%; transform: scale(1.09); }
+.foto-perfil img { width: 122%; height: auto; left: -5.8%; top: -25.9%; }
 .foto-perfil { aspect-ratio: 1 / 1; border-radius: 50%; max-width: 20rem; justify-self: center; width: 100%; }
 
 /* Seções */
@@ -278,7 +282,7 @@ main {
 @media (max-width: 800px) {
   .hero, .evento, .sobre { grid-template-columns: 1fr; }
   .hero { padding: 2rem 0 3rem; gap: 2rem; }
-  .foto-perfil { order: -1; max-width: 14rem; justify-self: start; }
+  .foto-perfil { order: -1; max-width: 14rem; justify-self: center; }
   .evento { padding: 1.25rem; gap: 1.5rem; }
   .cartoes { grid-template-columns: 1fr; }
 }
